@@ -1,33 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { Menu, X } from 'lucide-vue-next'
-import { brand, navLinks, ctaButtons } from '@/data/content.pt-BR'
+import { brand, navLinks, signIn } from '@/data/content.pt-BR'
 
 const mobileMenuOpen = ref(false)
-
-const toggleMenu = () => {
-  mobileMenuOpen.value = !mobileMenuOpen.value
-}
-
-const closeMenu = () => {
-  mobileMenuOpen.value = false
-}
-
-const smoothScroll = (href: string) => {
-  const element = document.querySelector(href)
-  if (element) {
-    element.scrollIntoView({ behavior: 'smooth' })
-  }
-  closeMenu()
-}
-
-const scrollToContact = () => {
-  const element = document.getElementById('contact')
-  if (element) {
-    element.scrollIntoView({ behavior: 'smooth' })
-  }
-  closeMenu()
-}
 </script>
 
 <template>
@@ -37,58 +13,31 @@ const scrollToContact = () => {
         <span class="text-xl font-bold tracking-tight text-brand-pink">{{ brand.name }}</span>
       </a>
 
-      <!-- Desktop Navigation -->
       <nav class="hidden items-center gap-8 md:flex">
-        <a
-          v-for="link in navLinks"
-          :key="link.href"
-          :href="link.href"
-          class="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
-          @click.prevent="smoothScroll(link.href)"
-        >
+        <a v-for="link in navLinks" :key="link.href" :href="link.href" class="text-sm font-medium text-muted-foreground transition-colors hover:text-brand-blue">
           {{ link.label }}
+        </a>
+        <a :href="signIn.href" class="rounded-md border border-brand-blue px-4 py-2 text-sm font-medium text-brand-blue transition-colors hover:bg-brand-blue/10">
+          {{ signIn.label }}
         </a>
       </nav>
 
-      <div class="hidden md:block">
-        <button
-          @click="scrollToContact"
-          class="rounded-md bg-brand-pink px-4 py-2 text-sm font-medium text-brand-blue-light transition-colors hover:bg-brand-pink-dark"
-        >
-          {{ ctaButtons.contact }}
-        </button>
-      </div>
-
-      <!-- Mobile Menu Button -->
       <button
-        class="md:hidden"
-        :aria-label="mobileMenuOpen ? 'Close menu' : 'Open menu'"
-        @click="toggleMenu"
+        type="button"
+        class="p-2 md:hidden"
+        :aria-label="mobileMenuOpen ? 'Fechar menu' : 'Abrir menu'"
+        :aria-expanded="mobileMenuOpen"
+        @click="mobileMenuOpen = !mobileMenuOpen"
       >
-        <X v-if="mobileMenuOpen" class="h-6 w-6" />
-        <Menu v-else class="h-6 w-6" />
+        <X v-if="mobileMenuOpen" class="h-6 w-6" aria-hidden="true" />
+        <Menu v-else class="h-6 w-6" aria-hidden="true" />
       </button>
     </div>
 
-    <!-- Mobile Navigation -->
-    <div v-if="mobileMenuOpen" class="border-t md:hidden">
-      <nav class="container mx-auto flex flex-col gap-4 px-4 py-4">
-        <a
-          v-for="link in navLinks"
-          :key="link.href"
-          :href="link.href"
-          class="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
-          @click="smoothScroll(link.href)"
-        >
-          {{ link.label }}
-        </a>
-        <button
-          @click="scrollToContact"
-          class="w-full rounded-md bg-brand-pink px-4 py-2 text-sm font-medium text-brand-blue-light transition-colors hover:bg-brand-pink-dark"
-        >
-          {{ ctaButtons.mobileMenuContact }}
-        </button>
-      </nav>
-    </div>
+    <nav v-if="mobileMenuOpen" class="container mx-auto flex flex-col border-t px-4 py-2 md:hidden">
+      <a v-for="link in [...navLinks, signIn]" :key="link.href" :href="link.href" class="py-3 font-medium text-muted-foreground transition-colors hover:text-brand-blue" @click="mobileMenuOpen = false">
+        {{ link.label }}
+      </a>
+    </nav>
   </header>
 </template>
