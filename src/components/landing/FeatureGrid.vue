@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { BookOpen, Users, Award } from 'lucide-vue-next'
-import { features, type FeatureItem } from '@/data/content.pt-BR'
+import { BookOpen, ClipboardCheck, MessageCircle } from 'lucide-vue-next'
+import { features } from '@/data/content.pt-BR'
 
 // Icon mapping
 const iconMap = {
   BookOpen,
-  Users,
-  Award,
+  ClipboardCheck,
+  MessageCircle,
 } as const
 
 const getIcon = (iconName: string) => {
@@ -15,16 +15,13 @@ const getIcon = (iconName: string) => {
 </script>
 
 <template>
-  <section id="features" class="bg-background py-20 lg:py-32">
+  <section id="method" class="bg-background py-20 lg:py-32">
     <div class="container mx-auto max-w-6xl px-4">
       <div class="mx-auto mb-16 max-w-2xl text-center">
         <p class="mb-4 text-sm font-semibold uppercase tracking-wider text-brand-blue">{{ features.badge }}</p>
         <h2 class="mb-4 text-balance text-3xl font-bold tracking-tight text-foreground md:text-4xl">
           {{ features.title }}
         </h2>
-        <p class="text-pretty text-lg leading-relaxed text-muted-foreground">
-          {{ features.description }}
-        </p>
       </div>
 
       <div class="grid gap-8 md:grid-cols-3">
